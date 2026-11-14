@@ -1,6 +1,6 @@
 # Set up AI skills and plugins
 
-Install the selection in [skills.json](skills.json) for Codex, Claude Code, or Amp. Claude and Codex receive four marketplace plugins plus 20 independent skills. Amp receives the independent skills only, with an explicit notice that marketplace plugin capabilities are unsupported by this installer.
+Install the selection in [skills.json](skills.json) for Codex, Claude Code, or Amp. Claude and Codex receive four marketplace plugins plus 21 independent skills. Amp receives the independent skills only, with an explicit notice that marketplace plugin capabilities are unsupported by this installer.
 
 Plugins and standalone skills have separate ownership. The installer never copies a managed plugin's skills into standalone directories.
 
@@ -141,6 +141,8 @@ In PowerShell, pass removal names through `-Skill`:
 Removing an item from the manifest does not uninstall it. Removing an installed item without removing it from the manifest means a subsequent full install will add it again. The Skills CLI can retain shared copies for other detected agents; verify discovery after removal.
 
 ## Maintain the selection
+
+Impeccable is installed as the standalone `impeccable` skill from `pbakaus/impeccable` for each selected agent. Installation does not run its project setup or enable its hooks. Its complete workflow in Amp has not been verified.
 
 Edit `skills.json` to change standalone groups, managed marketplaces, or the pinned Skills CLI version. Do not list the same source as both a standalone group and a marketplace. If another installed plugin supplies a standalone skill from the selection, remove that name from the manifest and remove its standalone copy. The script validates the managed source separation but does not scan every plugin's skill contents.
 

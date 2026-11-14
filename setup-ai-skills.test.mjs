@@ -149,7 +149,7 @@ test('offline preview works without npx or provider CLIs from another directory'
 test('real selection separates independent skills from managed marketplace plugins', () => {
   const actual = JSON.parse(readFileSync(new URL('./skills.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
   const standalone = actual.groups.flatMap(g => g.skills);
-  for (const name of ['research', 'source-driven-development', 'dotnet-inspect', 'git-commit']) assert.ok(standalone.includes(name));
+  for (const name of ['research', 'source-driven-development', 'dotnet-inspect', 'git-commit', 'impeccable']) assert.ok(standalone.includes(name));
   for (const name of ['thermo-nuclear-code-review', 'skill-review', 'poteto-mode', 'aspire']) assert.ok(!standalone.includes(name));
   assert.deepEqual(actual.marketplaces.flatMap(m => m.plugins).sort(), ['aspire', 'code-review-tools', 'pstack', 'skill-tools']);
 });

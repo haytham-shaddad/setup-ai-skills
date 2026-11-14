@@ -26,6 +26,12 @@
     },
     {
       "skills": [
+        "impeccable"
+      ],
+      "source": "pbakaus/impeccable"
+    },
+    {
+      "skills": [
         "dotnet-inspect"
       ],
       "source": "https://github.com/richlander/dotnet-inspect/tree/main/skills/dotnet-inspect"
