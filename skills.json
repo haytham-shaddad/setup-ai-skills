@@ -1,0 +1,69 @@
+{
+  "groups": [
+    {
+      "skills": [
+        "setup-matt-pocock-skills",
+        "grilling",
+        "grill-me",
+        "grill-with-docs",
+        "domain-modeling",
+        "codebase-design",
+        "research",
+        "code-review",
+        "pr",
+        "retro",
+        "handoff",
+        "wait-what",
+        "to-questionnaire"
+      ],
+      "source": "mattpocock/skills"
+    },
+    {
+      "skills": [
+        "source-driven-development"
+      ],
+      "source": "addyosmani/agent-skills"
+    },
+    {
+      "skills": [
+        "dotnet-inspect"
+      ],
+      "source": "https://github.com/richlander/dotnet-inspect/tree/main/skills/dotnet-inspect"
+    },
+    {
+      "skills": [
+        "git-commit",
+        "nuget-manager",
+        "azure-devops-cli",
+        "microsoft-docs",
+        "microsoft-code-reference"
+      ],
+      "source": "https://github.com/github/awesome-copilot/tree/main/skills"
+    }
+  ],
+  "cliVersion": "1.8.1",
+  "marketplaces": [
+    {
+      "source": "intercom/2x-skills",
+      "name": "fin-2x",
+      "plugins": [
+        "code-review-tools",
+        "skill-tools"
+      ]
+    },
+    {
+      "source": "ericlitman/open-pstack",
+      "name": "open-pstack",
+      "plugins": [
+        "pstack"
+      ]
+    },
+    {
+      "source": "microsoft/aspire-skills",
+      "name": "aspire-skills",
+      "plugins": [
+        "aspire"
+      ]
+    }
+  ]
+}
