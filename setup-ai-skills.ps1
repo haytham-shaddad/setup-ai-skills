@@ -3,7 +3,6 @@
 param(
     [switch] $Claude,
     [switch] $Codex,
-    [switch] $Amp,
     [switch] $WhatIf,
     [switch] $Update,
     [string[]] $Skill,
@@ -14,7 +13,6 @@ $ErrorActionPreference = 'Stop'
 $arguments = @((Join-Path $PSScriptRoot 'setup-ai-skills.mjs'))
 if ($Claude) { $arguments += @('--agent', 'claude-code') }
 if ($Codex) { $arguments += @('--agent', 'codex') }
-if ($Amp) { $arguments += @('--agent', 'amp') }
 if ($WhatIf) { $arguments += '--dry-run' }
 if ($Update) { $arguments += '--update' }
 if ($Remove -and -not $Skill) {

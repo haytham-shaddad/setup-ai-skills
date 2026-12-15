@@ -17,7 +17,6 @@ const installer = fileURLToPath(new URL('./setup-ai-skills.mjs', import.meta.url
 const manifest = JSON.parse(readFileSync(new URL('./skills.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
 const names = manifest.groups.flatMap(group => group.skills);
 const includePlugins = process.argv.includes('--plugins');
-// Skills CLI 1.8.1 installs both Amp and Codex in the canonical directory.
 const dirs = ['.agents/skills', '.claude/skills'];
 const sentinels = ['AGENTS.md', 'CLAUDE.md', '.agents/skills/personal-skill/SKILL.md', '.claude/skills/personal-skill/SKILL.md'];
 console.log(`Temporary home: ${root}`);
@@ -31,7 +30,7 @@ for (const file of sentinels) {
   writeFileSync(path, 'sentinel: do not modify\n');
 }
 function run(args) {
-  const result = spawnSync(process.execPath, [installer, '--agent', 'codex', '--agent', 'claude-code', '--agent', 'amp', ...args], { env, cwd: root, encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [installer, '--agent', 'codex', '--agent', 'claude-code', ...args], { env, cwd: root, encoding: 'utf8' });
   if (result.status !== 0) console.error(result.stdout, result.stderr);
   assert.equal(result.status, 0, result.error?.message ?? result.stderr);
 }
@@ -40,7 +39,7 @@ run(selection);
 for (const dir of dirs) for (const name of names) {
   assert.ok(existsSync(join(root, dir, name, 'SKILL.md')), `${dir}/${name} missing`);
 }
-console.log(`Installed ${names.length} selected skills for all three targets.`);
+console.log(`Installed ${names.length} selected skills for both targets.`);
 const refreshed = 'source-driven-development';
 for (const dir of dirs) writeFileSync(join(root, dir, refreshed, 'SKILL.md'), 'stale copy\n');
 run(['--skill', refreshed]);

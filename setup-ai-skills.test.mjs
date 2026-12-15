@@ -12,7 +12,7 @@ const manifest = { cliVersion: '1.8.1', groups: [
   { source: 'example/first', skills: ['one', 'two'] },
   { source: 'example/second', skills: ['three'] },
 ], marketplaces: [{ name: 'tools', source: 'example/plugins', plugins: ['review'] }] };
-const empty = { skills: { codex: [], 'claude-code': [], amp: [] }, plugins: {
+const empty = { skills: { codex: [], 'claude-code': [] }, plugins: {
   codex: { markets: [], plugins: [] }, 'claude-code': { markets: [], plugins: [] },
 } };
 function installed() {
@@ -97,11 +97,8 @@ test('conflicting sources and non-user Claude installations fail before executio
   assert.throws(() => plan(['--agent', 'claude-code'], manifest, state), /scope/);
 });
 
-test('Amp reports its limitation and never creates plugin or duplicate-skill commands', () => {
-  const result = plan(['--agent', 'amp', '--update'], manifest, empty);
-  assert.equal(result.ampWarning, true);
-  assert.ok(result.commands.every(c => c.tool === 'npx' && !c.args.includes('example/plugins')));
-  assert.throws(() => plan(['--agent', 'amp', '--remove', 'review@tools'], manifest), /Amp/);
+test('rejects a retired target even alongside a supported agent', () => {
+  assert.throws(() => plan(['--agent', 'codex', '--agent', 'amp'], manifest), /Select --agent/);
 });
 
 test('named removal is separate from install, refresh, and marketplace unregister', () => {

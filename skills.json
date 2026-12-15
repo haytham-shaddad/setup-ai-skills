@@ -3,18 +3,12 @@
     {
       "skills": [
         "setup-matt-pocock-skills",
-        "grilling",
-        "grill-me",
-        "grill-with-docs",
         "domain-modeling",
         "codebase-design",
         "research",
         "code-review",
         "pr",
-        "retro",
-        "handoff",
-        "wait-what",
-        "to-questionnaire"
+        "retro"
       ],
       "source": "mattpocock/skills"
     },

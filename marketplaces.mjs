@@ -38,7 +38,7 @@ export function pluginCommands(agents, markets, update, inventories, remove = []
   const commands = [];
   const allowed = new Set(markets.flatMap(m => m.plugins.map(p => `${p}@${m.name}`)));
   for (const id of remove) if (!allowed.has(id)) throw new Error(`Plugin is not managed by this installer: ${id}`);
-  for (const agent of agents.filter(a => a !== 'amp')) {
+  for (const agent of agents) {
     const tool = agent === 'claude-code' ? 'claude' : 'codex';
     const inventory = inventories?.[agent];
     const add = (args, condition) => commands.push({ tool, args, condition: inventory ? undefined : condition });

@@ -6,7 +6,7 @@ import { delimiter, join } from 'node:path';
 import { homedir } from 'node:os';
 import { validateMarketplaces, readPluginInventory, pluginCommands } from './marketplaces.mjs';
 
-const help = `Usage: node setup-ai-skills.mjs --agent <codex|claude-code|amp> [options]
+const help = `Usage: node setup-ai-skills.mjs --agent <codex|claude-code> [options]
 Repeat --agent to select targets. Default: install missing managed items.
   --update         Refresh managed items and install missing ones.
   --skill <name>   Select standalone skills only (repeatable).
@@ -14,7 +14,7 @@ Repeat --agent to select targets. Default: install missing managed items.
   --dry-run        Print conditional commands offline, without executing them.
   --help           Show this help.
 Plugins use native Claude/Codex managers; standalone skills use npx skills.
-Amp receives standalone skills only. No setup workflows are executed.`;
+No setup workflows are executed.`;
 const skillName = /^[a-z0-9][a-z0-9_-]*$/;
 
 export function plan(argv, manifest, inventory) {
@@ -28,8 +28,8 @@ export function plan(argv, manifest, inventory) {
   } });
   if (values.help) return { help: true, commands: [] };
   const agents = [...new Set(values.agent ?? [])];
-  if (!agents.length || agents.some(a => !['codex', 'claude-code', 'amp'].includes(a))) {
-    throw new Error('Select --agent codex, --agent claude-code, or --agent amp.');
+  if (!agents.length || agents.some(a => !['codex', 'claude-code'].includes(a))) {
+    throw new Error('Select --agent codex or --agent claude-code.');
   }
   if (values.remove && (values.skill || values.update)) throw new Error('--remove cannot be combined with --skill or --update.');
   const names = [...new Set(values.skill ?? [])];
@@ -56,7 +56,6 @@ export function plan(argv, manifest, inventory) {
   }
   for (const name of names) if (!known.has(name)) throw new Error(`Skill is not in skills.json: ${name}`);
   const pluginRemoval = remove.filter(n => n.includes('@'));
-  if (pluginRemoval.length && agents.includes('amp')) throw new Error('Amp cannot remove Claude/Codex marketplace plugins. Select those hosts explicitly.');
   const managePlugins = pluginRemoval.length > 0 || (!remove.length && !names.length);
   const prefix = ['--yes', `skills@${manifest.cliVersion}`];
   const commands = [];
@@ -73,7 +72,7 @@ export function plan(argv, manifest, inventory) {
     }
   }
   if (managePlugins) commands.push(...pluginCommands(agents, markets, values.update, inventory?.plugins, pluginRemoval));
-  return { agents, commands, managePlugins, dryRun: values['dry-run'], ampWarning: managePlugins && agents.includes('amp') };
+  return { agents, commands, managePlugins, dryRun: values['dry-run'] };
 }
 
 export function findNpx(searchPath = process.env.PATH ?? '', platform = process.platform) {
@@ -126,7 +125,7 @@ function inventoryFor(selection, manifest) {
     const root = agent === 'claude-code' ? join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'skills')
       : join(homedir(), '.agents', 'skills');
     result.skills[agent] = manifest.groups.flatMap(g => g.skills).filter(n => existsSync(join(root, n, 'SKILL.md')));
-    if (selection.managePlugins && agent !== 'amp') result.plugins[agent] = readPluginInventory(agent, invoke);
+    if (selection.managePlugins) result.plugins[agent] = readPluginInventory(agent, invoke);
   }
   return result;
 }
@@ -138,7 +137,6 @@ export function main(argv) {
     selection = plan(argv, manifest);
   } catch (error) { console.error(error.message); return 2; }
   if (selection.help) { console.log(help); return 0; }
-  if (selection.ampWarning) console.error('Amp: standalone skills only. Marketplace plugins, their agents, and their hooks are not installed or updated for Amp.');
   if (!selection.dryRun) {
     const [major, minor] = process.versions.node.split('.').map(Number);
     if (major < 22 || (major === 22 && minor < 20)) { console.error('Node.js 22.20 or newer is required.'); return 1; }
