@@ -1,6 +1,6 @@
 # Set up AI skills and plugins
 
-Install the selection in [skills.json](skills.json) for Codex, Claude Code, or both. Each agent receives four marketplace plugins and 15 standalone skills.
+Install the selection in [skills.json](skills.json) for Codex, Claude Code, or both. Each agent receives four marketplace plugins and eight standalone skills.
 
 Plugins and standalone skills have separate ownership. The installer never copies a managed plugin's skills into standalone directories.
 
@@ -48,20 +48,20 @@ Preview is offline: it runs no external commands and does not inspect host inven
 Use `--skill` to limit a run to named standalone skills and skip marketplace work:
 
 ```sh
-node setup-ai-skills.mjs --agent claude-code --skill research --skill code-review
-node setup-ai-skills.mjs --agent claude-code --skill research --update
+node setup-ai-skills.mjs --agent claude-code --skill azure-devops-cli --skill git-commit
+node setup-ai-skills.mjs --agent claude-code --skill azure-devops-cli --update
 ```
 
 Repeat `--skill` for more names. Installation accepts only names in the manifest.
 
 | Source | Standalone skills |
 |---|---|
-| `mattpocock/skills` | `setup-matt-pocock-skills`, `domain-modeling`, `codebase-design`, `research`, `code-review`, `pr`, `retro` |
 | `addyosmani/agent-skills` | `source-driven-development` |
+| `pbakaus/impeccable` | `impeccable` |
 | `richlander/dotnet-inspect` | `dotnet-inspect` |
 | `github/awesome-copilot` | `git-commit`, `nuget-manager`, `azure-devops-cli`, `microsoft-docs`, `microsoft-code-reference` |
 
-Skills CLI is pinned to 1.8.1. Standalone sources follow their current default branch or the explicit `main` tree URL. New upstream skills are not automatically added. Setup skills install as files; the script never invokes them.
+Skills CLI is pinned to 1.8.1. Standalone sources follow their current default branch or the explicit `main` tree URL. New upstream skills are not automatically added. The installer does not run any skill workflows.
 
 | Agent | Standalone installation directory with Skills CLI 1.8.1 |
 |---|---|
@@ -96,7 +96,7 @@ The wrapper uses the same implementation:
 .\setup-ai-skills.ps1 -Claude -Codex -WhatIf
 .\setup-ai-skills.ps1 -Claude -Codex
 .\setup-ai-skills.ps1 -Claude -Codex -Update
-.\setup-ai-skills.ps1 -Claude -Skill research -Update
+.\setup-ai-skills.ps1 -Claude -Skill azure-devops-cli -Update
 ```
 
 If execution policy blocks the wrapper, use Node directly. The installer does not change execution policy.

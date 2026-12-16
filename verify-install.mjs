@@ -49,7 +49,7 @@ for (const dir of dirs) assert.match(readFileSync(join(root, dir, refreshed, 'SK
 run(['--remove', refreshed]);
 for (const dir of dirs) {
   assert.ok(!existsSync(join(root, dir, refreshed)));
-  assert.ok(existsSync(join(root, dir, 'research', 'SKILL.md')));
+  assert.ok(existsSync(join(root, dir, 'impeccable', 'SKILL.md')));
 }
 for (const file of sentinels) assert.equal(readFileSync(join(root, file), 'utf8'), 'sentinel: do not modify\n');
 if (!includePlugins) {

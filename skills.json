@@ -2,18 +2,6 @@
   "groups": [
     {
       "skills": [
-        "setup-matt-pocock-skills",
-        "domain-modeling",
-        "codebase-design",
-        "research",
-        "code-review",
-        "pr",
-        "retro"
-      ],
-      "source": "mattpocock/skills"
-    },
-    {
-      "skills": [
         "source-driven-development"
       ],
       "source": "addyosmani/agent-skills"
